@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio – UI/UX Designer & Front-End Enthusiast</title>
+<meta name="claude:search" content="Website portofolio pribadi bertema luar angkasa dengan latar lubang hitam, cakram akresi oranye, jet, dan bintang. Berisi foto potret setengah badan, sistem planet yang mengorbit matahari untuk keahlian UI/UX, Figma, HTML, CSS, JavaScript, daftar proyek yang bisa dikunjungi, dan tautan CV. Mirip portofolio mahasiswa desainer dengan kartu glassmorphism.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070504; --ink:#120d08; --ember:#e8c48a; --sepia:#b8905a; --bone:#f3e6d0; --muted:#b9a98f;
+  --glass:rgba(243,230,208,.07); --glass-line:rgba(232,196,138,.22);
+  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  color-scheme:dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--void);color:var(--bone);font:400 1rem/1.65 var(--sans);overflow-x:hidden}
+/* latar gelap */
+.bh{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#03040a;animation:fadeBg 1.2s ease-out forwards}
+#bhc{position:absolute;inset:0;width:100%;height:100%}
+.bh::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 40%,transparent 30%,rgba(3,4,10,.7) 100%)}
+a{color:var(--ember)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;
+  -webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
+  box-shadow:inset 0 1px 0 rgba(243,230,208,.12),0 20px 50px rgba(0,0,0,.4)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;border:1px solid var(--ember);background:transparent;color:var(--ember);
+  font:700 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ember);color:var(--void)}
+.btn.solid{background:var(--ember);color:var(--void)}.btn.solid:hover{background:var(--bone)}
+nav.glass{position:sticky;top:calc(14px + env(safe-area-inset-top,0px));z-index:20;display:flex;width:fit-content;max-width:100%;margin:18px auto 0;padding:6px;gap:4px;border-radius:999px}
+nav a{padding:.55rem 1.1rem;border-radius:999px;color:var(--bone);text-decoration:none;font-weight:700;font-size:.92rem;transition:background .2s,color .2s}
+nav a:hover{background:rgba(232,196,138,.15)}nav a.on{background:var(--ember);color:var(--void)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr minmax(260px,400px) 1fr;gap:24px;align-items:end;min-height:calc(100svh - 90px);padding:24px 0 0}
+.hero h1{font-size:clamp(2.2rem,5.6vw,4.2rem);letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:52ch;font-size:1.08rem;margin:22px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.portrait{position:relative;z-index:2;justify-self:center;align-self:end;width:min(100%,430px);margin:0;display:flex;flex-direction:column;align-items:center}
+.portrait .ph{width:100%;filter:drop-shadow(0 0 1px rgba(255,226,170,.9)) drop-shadow(0 0 16px rgba(232,196,138,.5)) contrast(1.05) brightness(.95)}
+.portrait img{display:block;width:100%;height:auto;max-height:min(68vh,640px);object-fit:contain;object-position:bottom;
+  -webkit-mask-image:linear-gradient(to bottom,black 65%,transparent 100%);mask-image:linear-gradient(to bottom,black 65%,transparent 100%)}
+.portrait img[hidden]{display:none}
+.try{position:relative;margin:4px 0 20px;padding:.3rem .9rem;border:1px dashed var(--glass-line);border-radius:999px;font-size:.78rem;color:var(--muted);cursor:pointer}
+.try input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.try:focus-within{outline:2px solid var(--ember);outline-offset:3px}
+.hl,.hr{align-self:center;padding-bottom:60px;position:relative;z-index:3;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.hi{display:block;color:var(--ember)}
+.hero .role{margin:14px 0 26px;font-size:1rem;color:var(--bone)}
+.hr p{max-width:34ch;margin:0 0 26px}
+/* orbit */
+section{padding:72px 0}
+.sec-h{max-width:60ch;margin-bottom:40px}.sec-h h2{font-size:clamp(1.8rem,4vw,2.7rem)}.sec-h p{color:var(--muted);margin:12px 0 0}
+.orbit-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.system{position:relative;width:min(100%,560px);aspect-ratio:1;margin-inline:auto}
+.sun{position:absolute;inset:38%;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 .78rem/1.2 var(--serif);color:#2a1a08;
+  background:radial-gradient(circle at 35% 30%,#fff3d6,var(--ember) 45%,#a8742f);box-shadow:0 0 50px 12px rgba(232,196,138,.45)}
+.ring{position:absolute;left:50%;top:50%;border:1px dashed rgba(232,196,138,.25);border-radius:50%;transform:translate(-50%,-50%) rotate(0);animation:ringspin var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes ringspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes counter{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.planet{position:absolute;left:50%;top:0;width:var(--s);height:var(--s);margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);cursor:pointer;
+  font:700 .72rem var(--sans);color:#1b1208;background:var(--c);transform:translate(-50%,-50%);animation:counter var(--t) linear infinite;animation-delay:var(--d);
+  box-shadow:0 0 18px -2px var(--c)}
+.planet[aria-pressed=true]{outline:2px solid var(--bone);outline-offset:3px}
+.ring{pointer-events:none}
+.planet{pointer-events:auto}
+.planet::after{content:"";position:absolute;inset:-10px;border-radius:50%}
+.planet:hover{filter:brightness(1.15);box-shadow:0 0 0 3px rgba(243,230,208,.5),0 0 24px var(--c)}
+.system:hover .ring,.system:hover .planet{animation-play-state:paused}
+.info{padding:28px}.info h3{font-size:1.7rem;margin-bottom:10px}.info p{color:var(--muted);margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:.25rem .8rem;border-radius:999px;border:1px solid var(--glass-line);font-size:.82rem;color:var(--ember);background:rgba(232,196,138,.06)}
+/* daftar project */
+.list{border-bottom:1px solid var(--glass-line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:24px;padding:28px 8px;border-top:1px solid var(--glass-line);color:inherit;text-decoration:none;transition:background .2s}
+.row:hover{background:var(--glass)}
+.row h3{font-size:clamp(1.6rem,3.6vw,2.5rem);transition:color .2s}.row:hover h3{color:var(--ember)}
+.row p{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.row .meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right;color:var(--ember);font-size:.9rem}
+.row .meta em{font-style:normal;color:var(--muted);font-size:.82rem}.row:hover .meta em{color:var(--bone)}
+@media(max-width:820px){.row{grid-template-columns:1fr;gap:12px}.row .meta{align-items:flex-start;text-align:left}}
+/* kontak */
+.contact{text-align:center;padding:40px 24px}.contact h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:12px}.contact p{color:var(--muted);margin:0 auto 24px;max-width:48ch}
+footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.85rem}
+/* animasi masuk setelah opening */
+@keyframes masukSmooth{from{opacity:0;transform:translateY(28px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes fadeBg{from{opacity:0}to{opacity:1}}
+.stagger{opacity:0;animation:masukSmooth .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--delay,0s)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:820px){
+  .hero,.orbit-grid{grid-template-columns:1fr;gap:36px}.projects{grid-template-columns:1fr}.hero{min-height:0;padding-top:28px}.hl{padding-bottom:0}.hr{padding-bottom:28px}.portrait{width:min(78%,320px)}nav a{padding:.5rem .75rem;font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){.ring,.planet,.bh,.stagger{animation:none}.ring{transform:translate(-50%,-50%)}.planet{transform:translate(-50%,-50%)}.stagger,.reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bh" aria-hidden="true"><canvas id="bhc"></canvas></div>
+<div class="wrap">
+  <nav class="glass stagger" style="--delay:.1s" aria-label="Navigasi utama"><a href="#home" class="on">Home</a><a href="#orbit">Keahlian</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></nav>
+
+  <header class="hero" id="home">
+    <div class="hl">
+      <h1 class="stagger" style="--delay:.25s"><span class="hi">Hi, I’m</span> Dewi </h1>
+      <p class="role stagger" style="--delay:.4s">UI/UX Designer & Front-End Enthusiast</p>
+      <a class="btn solid stagger" style="--delay:.55s" data-cv href="#cv" target="_blank" rel="noopener">Lihat CV</a>
+    </div>
+    <figure class="portrait stagger" style="--delay:.45s">
+      <div class="ph"><img id="foto-profil" src="fotoJAS.png" alt="Foto Profil"></div>
+    </figure>
+    <div class="hr">
+      <p class="stagger" style="--delay:.65s">Merancang antarmuka digital yang intuitif dan estetik. Mahasiswa Teknik Informatika berlatar belakang multimedia yang senang memecahkan masalah lewat desain dan web.</p>
+      <a class="btn solid stagger" style="--delay:.8s" href="#proyek">Lihat Proyek</a>
+    </div>
+  </header>
+
+  <section id="orbit" class="reveal">
+    <div class="sec-h"><h2>Orbit keahlian</h2><p>Lima planet mengelilingi satu matahari: pendalaman saya pada desain dan kode. Klik planet untuk melihat detailnya.</p></div>
+    <div class="orbit-grid">
+      <div class="system" id="system" role="group" aria-label="Sistem planet keahlian">
+        <div class="sun">UI/UX<br>+ Front-End</div>
+      </div>
+      <div class="glass info" aria-live="polite"><h3 id="i-t"></h3><p id="i-d"></p><div class="chips" id="i-c"></div></div>
+    </div>
+  </section>
+
+
+  <section id="proyek" class="reveal">
+    <div class="sec-h"><h2>Projects</h2><p>Proyek yang bisa kamu buka langsung. Klik barisnya untuk berkunjung.</p></div>
+    <div class="list" id="other"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="glass contact" id="kontak"><h2>Ingin tahu lebih lengkap?</h2><p>Pengalaman, pendidikan, dan keterampilan saya ada di CV.</p><a class="btn solid" data-cv href="#cv" target="_blank" rel="noopener">Unduh / lihat CV</a></div>
+  </section>
+  <footer>© 2026 Portofolio. Dibuat dengan HTML, CSS, dan JavaScript.</footer>
+</div>
+
+
+<script>
+const CV_URL = "https://drwexxe002.github.io/cvInteractive/"; // tempel tautan CV (Google Drive / PDF) di sini
+const skills = [
+  {n:"UI/UX Design",a:"UX",c:"#f0d9a8",s:"13%",t:"90s",d:"-10s",x:"Merancang alur pengguna, hierarki visual, dan antarmuka yang mudah dipahami sejak percobaan pertama.",tags:["User flow","Wireframe","Design system"]},
+  {n:"Figma",a:"Fg",c:"#d9a86a",s:"12%",t:"70s",d:"-40s",x:"Membuat wireframe, komponen, auto layout, dan prototipe interaktif untuk diuji sebelum dikodekan.",tags:["Components","Auto layout","Prototype"]},
+  {n:"HTML",a:"H",c:"#c98b52",s:"12%",t:"55s",d:"-5s",x:"Menyusun struktur halaman yang semantik, rapi, dan ramah aksesibilitas.",tags:["Semantik","Form","Aksesibilitas"]},
+  {n:"CSS",a:"C",c:"#a9703c",s:"12%",t:"42s",d:"-25s",x:"Mewujudkan desain dengan Flexbox, Grid, responsif, dan efek seperti glassmorphism.",tags:["Flexbox","Grid","Responsif"]},
+  {n:"JavaScript",a:"JS",c:"#8a5a2f",s:"11%",t:"30s",d:"-15s",x:"Menambah interaksi: filter, modal, dan logika sederhana yang membuat halaman terasa hidup.",tags:["DOM","Event","Interaksi"]}
+];
+// Daftar project: isi url dengan alamat website proyek (diawali https://)
+const otherProjects = [
+  {t:"MeowMate",d:"Platform web responsif untuk komunitas pecinta kucing, dengan fitur berbagi foto, diskusi komunitas, acara, dan simulasi donasi.",tags:"HTML, CSS, Bootstrap 5, JS",url:"https://meowmate-omega.vercel.app/"},
+  {t:"Dashboard Admin Kursus Online",d:"Dashboard dengan sidebar, kartu statistik, dan tabel untuk mengelola kursus.",tags:"Bootstrap 5",url:"https://drwexxe002.github.io/admin-kursus/"},
+  {t:"Kalkulator Sederhana",d:"Kalkulator interaktif bertema pink nude yang menghitung langsung di browser.",tags:"HTML, CSS, JavaScript",url:"https://drwexxe002.github.io/kalkulator-sederhana/"},
+  {t:"SIAGA JIWA",d:"Platform digital skrining psikososial pascabencana",tags:"HTML, CSS, JavaScript",url:"https://drwexxe002.github.io/siaga-jiwa/"}
+];
+// =============================
+const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-cv]").forEach(a=>a.href=CV_URL);
+
+// orbit
+const sys=$("#system"), ringSizes=[42,56,70,84,98];
+skills.forEach((k,i)=>{
+  const r=document.createElement("div");r.className="ring";
+  r.style.cssText=`width:${ringSizes[i]}%;height:${ringSizes[i]}%;--t:${k.t};--d:${k.d}`;
+  const b=document.createElement("button");b.className="planet";b.type="button";b.textContent=k.a;b.setAttribute("aria-label",k.n);b.setAttribute("aria-pressed","false");
+  b.style.cssText=`--c:${k.c};--s:${ [13,12,12,12,11][i] }%;--t:${k.t};--d:${k.d}`;
+  b.style.width=b.style.height=`calc(${k.s} * 1)`;
+  b.onclick=()=>show(i);r.append(b);sys.append(r);
+});
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  revealObserver.observe(el);
+});
+// ukuran planet relatif terhadap cincin: set dalam px agar tidak ikut membesar
+function sizePlanets(){const w=sys.clientWidth;sys.querySelectorAll(".planet").forEach((p,i)=>{const px=Math.round(w*[.085,.08,.075,.07,.065][i]);p.style.width=p.style.height=px+"px"})}
+sizePlanets();addEventListener("resize",sizePlanets);
+function show(i){const k=skills[i];$("#i-t").textContent=k.n;$("#i-d").textContent=k.x;$("#i-c").innerHTML=k.tags.map(t=>`<span class="chip">${t}</span>`).join("");
+  sys.querySelectorAll(".planet").forEach((p,j)=>p.setAttribute("aria-pressed",j===i))}
+show(0);
+
+$("#other").innerHTML=otherProjects.map(p=>{const ok=/^https?:\/\//.test(p.url);
+  return `<a class="row" href="${ok?p.url.replace(/"/g,"%22"):"#proyek"}"${ok?' target="_blank" rel="noopener"':""}><div><h3>${p.t}</h3><p>${p.d}</p></div><div class="meta"><span>${p.tags}</span><em>${ok?"Kunjungi ↗":"Tautan belum diisi"}</em></div></a>`}).join("");
+
+// menu aktif mengikuti posisi gulir
+const navLinks=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["home","orbit","proyek","kontak"].forEach(i=>io.observe($("#"+i)));
+
+// foto profil di hero (ganti src pada <img id="foto-profil"> di HTML)
+const foto=$("#foto-profil");
+foto.onerror=()=>{foto.hidden=true};foto.onload=()=>{foto.hidden=false};
+if(foto.complete&&!foto.naturalWidth)foto.hidden=true;
+// latar luar angkasa: bintang, Milky Way, lubang hitam dengan cakram oranye dan jet
+(function(){
+  const cv=$("#bhc"),c=cv.getContext("2d"),mo=matchMedia("(prefers-reduced-motion:reduce)").matches?0:1,T=.3,TILT=-.33,rnd=Math.random;
+  const bg=document.createElement("canvas"),g=bg.getContext("2d");
+  let W,H,cx,cy,R,d,last=0;const S=[],J=[],L=[];
+  const SPEED=9;
+  for(let i=0;i<560;i++){const k=Math.pow(rnd(),1.4),r=1.25+k*7;S.push({r,a:rnd()*6.283,l:.15+rnd()*(1.5/(1+k*2.2)),w:.4+rnd()*1.3,o:.15+rnd()*.55,v:.06/Math.pow(r,1.5)})}
+  for(let i=0;i<150;i++)J.push({s:i%2?1:-1,x:rnd()-.5,y0:.9+rnd()*.8,len:2+rnd()*7,w:.4+rnd()*1.2,o:.1+rnd()*.35,bend:(rnd()-.5)*.6});
+  for(let i=0;i<34;i++){const r=1.04+rnd()*.8;L.push({r,w:.5+rnd()*1.3,o:.08+.55*(1.85-r)/.8*rnd(),a:3.3+rnd()*.3,b:6.1-rnd()*.3,top:1})}
+  for(let i=0;i<10;i++)L.push({r:1.03+rnd()*.35,w:.5+rnd(),o:.06+rnd()*.15,a:.9+rnd()*.3,b:2.3-rnd()*.3,top:0});
+  function paintBg(){bg.width=W;bg.height=H;g.fillStyle="#03040a";g.fillRect(0,0,W,H);
+    g.save();g.translate(W*.5,H*.5);g.rotate(.45);
+    for(let i=0;i<70;i++){const x=(rnd()-.5)*W*1.5,y=(rnd()-.5)*H*.28,r=Math.max(W,H)*(.08+rnd()*.14),gr=g.createRadialGradient(x,y,0,x,y,r);
+      gr.addColorStop(0,`rgba(${rnd()<.5?"150,125,100":"110,120,140"},${.05+rnd()*.05})`);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+    g.restore();
+    for(let i=0;i<1400;i++){let x=rnd()*W,y=rnd()*H;
+      if(rnd()<.45){const t=(rnd()-.5)*W*1.4,u=(rnd()-.5)*H*.3;x=W*.5+t*Math.cos(.45)-u*Math.sin(.45);y=H*.5+t*Math.sin(.45)+u*Math.cos(.45)}
+      const s=(.3+Math.pow(rnd(),3)*1.4)*d,a=.25+rnd()*.75,k=rnd();
+      g.fillStyle=k<.08?`rgba(255,200,150,${a})`:k<.2?`rgba(170,200,255,${a})`:`rgba(255,255,255,${a})`;g.fillRect(x,y,s,s)}}
+  function fit(){d=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d);
+    const p=W<H;cx=W*(p?.55:.5);cy=H*(p?.3:.4);R=Math.min(W,H)*(p?.15:.1);paintBg()}
+  function streak(s){const r=s.r*R,b=.5+.5*Math.cos(s.a+s.l/2+.6),t=Math.min(1,(s.r-1.25)/6),al=Math.min(1,s.o*b*(2.4/s.r));
+    c.strokeStyle=`rgba(${255-55*t|0},${244-164*t|0},${214-194*t|0},${al})`;c.lineWidth=s.w*d;c.beginPath();c.ellipse(0,0,r,r*T,0,s.a,s.a+s.l);c.stroke()}
+  function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    c.globalCompositeOperation="source-over";c.globalAlpha=1;c.drawImage(bg,0,0);c.save();c.translate(cx,cy);c.rotate(TILT);
+    const h=c.createRadialGradient(0,0,R*.9,0,0,R*8);h.addColorStop(0,"rgba(255,160,70,.4)");h.addColorStop(.3,"rgba(200,90,30,.16)");h.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=h;c.fillRect(-R*9,-R*9,R*18,R*18);c.globalCompositeOperation="lighter";
+    for(const sd of [1,-1]){const gr=c.createLinearGradient(0,0,0,sd*R*9);gr.addColorStop(0,"rgba(255,200,120,1)");gr.addColorStop(1,"rgba(255,110,40,0)");c.strokeStyle=gr;
+      for(const j of J)if(j.s===sd){const y0=j.y0*R*sd,y1=(j.y0+j.len)*R*sd,x0=j.x*R*.5,x1=j.x*R*(.6+j.len*.3)+j.bend*R;
+        c.globalAlpha=j.o;c.lineWidth=j.w*d;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2+j.bend*R*.5,(y0+y1)/2,x1,y1);c.stroke()}}
+    c.globalAlpha=1;for(const s of S){s.a+=s.v*dt*mo;streak(s)}
+    c.globalCompositeOperation="source-over";c.fillStyle="#000";c.beginPath();c.arc(0,0,R,0,6.283);c.fill();
+    c.save();c.beginPath();c.arc(0,0,R,0,6.283);c.clip();c.beginPath();c.rect(-R,0,R*2,R);c.clip();c.globalCompositeOperation="lighter";for(const s of S)if(s.r<3.4)streak(s);c.restore();
+    c.globalCompositeOperation="lighter";
+    for(const q of L){c.strokeStyle=`rgba(255,${200-q.r*25|0},${130-q.r*40|0},${q.o})`;c.lineWidth=q.w*d;c.beginPath();c.ellipse(0,0,q.r*R,q.r*R*(q.top?.97:.9),0,q.a,q.b);c.stroke()}
+    c.globalCompositeOperation="source-over";c.shadowColor="rgba(255,170,80,.9)";c.shadowBlur=R*.35;c.strokeStyle="rgba(255,238,210,.95)";c.lineWidth=R*.03;
+    c.beginPath();c.arc(0,0,R*1.01,0,6.283);c.stroke();c.restore();
+    if(mo)requestAnimationFrame(frame)}
+  const fade=()=>{cv.style.opacity=Math.max(.3,1-scrollY/(innerHeight*.9))};
+  addEventListener("scroll",fade,{passive:true});
+  fit();requestAnimationFrame(frame);
+  addEventListener("resize",()=>{fit();if(!mo)requestAnimationFrame(frame)});
+})();
+</script>
+</body>
+</html>
